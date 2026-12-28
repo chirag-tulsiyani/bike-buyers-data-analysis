@@ -65,4 +65,4 @@ Reviewed the available columns and their meanings to understand what information
 
 - **Excel:** Contains the prepared dataset, Pivot Tables, charts and interactive dashboard.
 - **SQL:** Contains the SQL scripts used for database creation, data preparation and analysis.
-- **Dataset:** Contains information about the original data source.
+- **Dataset Source:** https://www.kaggle.com/datasets/heeraldedhia/bike-buyers

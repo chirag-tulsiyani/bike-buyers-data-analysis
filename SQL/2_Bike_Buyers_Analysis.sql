@@ -1,0 +1,64 @@
+--Find total number of customers, average income, average age and number of bike buyers?
+--SELECT
+--    COUNT(*) AS Total_Customers,
+--    AVG(Income) AS Average_Income,
+--    AVG(Age) AS Average_Age,
+--    SUM(CASE
+--        WHEN [Purchased_Bike] = 'Yes' THEN 1
+--        ELSE 0
+--    END) AS Bike_Buyers
+--FROM bike_buyers;
+
+--Find the average income of customers, grouped by gender and bike purchase status 
+--SELECT
+--    Gender,
+--    Purchased_Bike,
+--    AVG(Income) AS Average_Income
+--FROM bike_buyers
+--GROUP BY
+--    Gender,
+--    Purchased_Bike
+--ORDER BY
+--    Gender,
+--    Purchased_Bike;
+
+--Categorize customers into different age groups (Young Adult, Middle Age, and Senior) 
+--SELECT
+--    ID,
+--    Age,
+--    CASE
+--        WHEN Age <= 30 THEN 'Young Adult'
+--        WHEN Age < 45 THEN 'Middle Age'
+--        ELSE 'Senior'
+--    END AS Age_Group
+--FROM bike_buyers;
+
+--Rank age groups based on the number of bike buyers
+--WITH AgeAnalysis AS
+--(
+--    SELECT
+--        CASE
+--            WHEN Age <= 30 THEN 'Young Adult'
+--            WHEN Age < 45 THEN 'Middle Age'
+--            ELSE 'Senior'
+--        END AS Age_Group,
+
+--        COUNT(*) AS bike_buyers
+
+--    FROM bike_buyers
+--    WHERE [Purchased_Bike] = 'Yes'
+--    GROUP BY
+--        CASE
+--            WHEN Age <= 30 THEN 'Young Adult'
+--            WHEN Age < 45 THEN 'Middle Age'
+--            ELSE 'Senior'
+--        END
+--)
+
+--SELECT
+--    Age_Group,
+--    bike_buyers,
+--    RANK() OVER (
+--        ORDER BY bike_buyers DESC
+--    ) AS Buyer_Rank
+--FROM AgeAnalysis;
